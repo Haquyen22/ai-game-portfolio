@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mèo Béo Bistro — Tiệm Ăn Nhanh Pastel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Pastel Awning Top -->
+    <div class="awning" aria-hidden="true"></div>
+
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <div class="brand-pill">
+          <span class="brand-icon">🐱</span>
+          <span class="brand-name">Mèo Béo Bistro</span>
+        </div>
+        <div class="stat-pill day-pill">
+          <span class="stat-label">Ngày</span>
+          <strong id="hud-day">1</strong>
+        </div>
+        <div class="stat-pill timer-pill">
+          <span class="stat-icon">⏱️</span>
+          <strong id="hud-timer">01:00</strong>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="goal-box">
+          <div class="goal-text">
+            <span>Mục tiêu ngày:</span>
+            <strong><span id="hud-day-coins">0</span> / <span id="hud-goal">120</span> 🪙</strong>
+          </div>
+          <div class="goal-bar-track">
+            <div id="hud-goal-bar" class="goal-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill coin-pill">
+          <span class="stat-icon">🪙</span>
+          <strong id="hud-coins">0</strong>
+        </div>
+        <div class="stat-pill combo-pill" id="combo-pill">
+          <span class="stat-icon">✨</span>
+          <strong id="hud-combo">x1</strong>
+        </div>
+        <button class="icon-btn" id="btn-sound" title="Bật/Tắt âm thanh">🔊</button>
+        <button class="icon-btn" id="btn-help" title="Hướng dẫn chơi">❓</button>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="game-stage">
+      <!-- Customer Counter Area -->
+      <section class="dining-area">
+        <div class="window-decor" aria-hidden="true">
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+          <div class="plant left">🪴</div>
+          <div class="plant right">🌸</div>
+        </div>
+
+        <div class="customers-row" id="customers-row">
+          <!-- 4 customer slots rendered by JS -->
+        </div>
+
+        <div class="counter-bar">
+          <span class="counter-tip" id="status-hint">
+            💡 Bấm nguyên liệu để chế biến, bấm món đã xong để phục vụ khách ngay!
+          </span>
+        </div>
+      </section>
+
+      <!-- Kitchen Workspace -->
+      <section class="kitchen-area">
+        <!-- Left: Drinks & Dessert -->
+        <div class="station-card drinks-station">
+          <div class="station-header">
+            <span>🧋 Quầy Nước & Bánh</span>
+          </div>
+          <div class="station-grid two-col" id="drinks-slots">
+            <!-- Drink machines rendered by JS -->
+          </div>
+          <div class="station-actions">
+            <button class="ing-btn pastel-pink" id="btn-brew-boba">
+              <span class="ing-emoji">🧋</span>
+              <span class="ing-name">Trà Sữa</span>
+            </button>
+            <button class="ing-btn pastel-berry" id="btn-brew-berry">
+              <span class="ing-emoji">🍓</span>
+              <span class="ing-name">Nước Dâu</span>
+            </button>
+            <button class="ing-btn pastel-butter" id="btn-make-donut">
+              <span class="ing-emoji">🍩</span>
+              <span class="ing-name">Donut</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center: Burger Prep & Grill -->
+        <div class="station-card burger-station">
+          <div class="station-header">
+            <span>🍔 Bếp Nướng & Lắp Ráp Burger</span>
+            <button class="trash-btn" id="btn-trash" title="Dọn món cháy / bỏ đĩa đang chọn">🗑️ Dọn rác</button>
+          </div>
+
+          <!-- Prep Plates -->
+          <div class="sub-label">Đĩa lắp ráp (Bấm Burger xong để giao khách)</div>
+          <div class="plates-row" id="plates-row">
+            <!-- Prep plates rendered by JS -->
+          </div>
+
+          <!-- Grill Slots -->
+          <div class="sub-label">Bếp nướng thịt (Đừng để cháy nhé!)</div>
+          <div class="grill-row" id="grill-row">
+            <!-- Grill slots rendered by JS -->
+          </div>
+
+          <!-- Ingredient Bins -->
+          <div class="station-actions three-col">
+            <button class="ing-btn pastel-cream" id="btn-add-bun">
+              <span class="ing-emoji">🍞</span>
+              <span class="ing-name">+ Vỏ Bánh</span>
+            </button>
+            <button class="ing-btn pastel-coral" id="btn-cook-patty">
+              <span class="ing-emoji">🥩</span>
+              <span class="ing-name">+ Nướng Thịt</span>
+            </button>
+            <button class="ing-btn pastel-yellow" id="btn-add-cheese">
+              <span class="ing-emoji">🧀</span>
+              <span class="ing-name">+ Phô Mai</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Fryer -->
+        <div class="station-card fryer-station">
+          <div class="station-header">
+            <span>🍟 Nồi Chiên Khoai</span>
+          </div>
+          <div class="station-grid" id="fryer-slots">
+            <!-- Fryer baskets rendered by JS -->
+          </div>
+          <div class="station-actions">
+            <button class="ing-btn pastel-mint" id="btn-fry-fries">
+              <span class="ing-emoji">🍟</span>
+              <span class="ing-name">Chiên Khoai Tây</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating FX Layer -->
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+  </div>
+
+  <!-- Start / Welcome Overlay -->
+  <div class="modal-backdrop" id="modal-start">
+    <div class="modal-card welcome-card">
+      <div class="mascot-badge">🐱👨‍🍳</div>
+      <h1>Mèo Béo Bistro</h1>
+      <p class="subtitle">Tiệm ăn nhanh Pastel dễ thương — Nấu nhanh, phục vụ chuẩn, nâng cấp quán!</p>
+
+      <div class="recipe-preview">
+        <div class="recipe-chip"><span>🍞 + 🥩</span> → <strong>🍔 Burger</strong></div>
+        <div class="recipe-chip"><span>🍔 + 🧀</span> → <strong>🧀 Burger Phô Mai</strong></div>
+        <div class="recipe-chip"><span>🍟 🧋 🍓 🍩</span> → <strong>Bấm là nấu/pha!</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary-btn" id="btn-start-game">Bắt đầu mở quán! ✨</button>
+        <button class="secondary-btn hidden" id="btn-continue-game">Tiếp tục Ngày <span id="saved-day-num">1</span> ▶️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- End of Day & Upgrade Shop Modal -->
+  <div class="modal-backdrop hidden" id="modal-shop">
+    <div class="modal-card shop-card">
+      <div class="shop-header">
+        <div>
+          <h2 id="shop-title">🎉 Hoàn thành Ngày 1!</h2>
+          <p id="shop-summary" class="shop-summary">Bạn đã phục vụ 8 khách hàng hài lòng.</p>
+        </div>
+        <div class="shop-coins-badge">
+          🪙 <strong id="shop-coins">0</strong>
+        </div>
+      </div>
+
+      <div class="day-stats-grid">
+        <div class="mini-stat">
+          <span>Khách hài lòng</span>
+          <strong id="stat-served">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Khách bỏ đi</span>
+          <strong id="stat-missed">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Thu nhập hôm nay</span>
+          <strong id="stat-earned">0 🪙</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Combo cao nhất</span>
+          <strong id="stat-max-combo">x1</strong>
+        </div>
+      </div>
+
+      <h3 class="shop-section-title">🛍️ Nâng cấp quán Pastel</h3>
+      <div class="upgrades-grid" id="upgrades-grid">
+        <!-- Upgrade items rendered by JS -->
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary-btn" id="btn-next-day">Mở quán Ngày tiếp theo ☀️</button>
+        <button class="ghost-btn" id="btn-reset-save">Chơi lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop hidden" id="modal-help">
+    <div class="modal-card help-card">
+      <h2>📖 Hướng dẫn làm chủ quán</h2>
+      <ul class="help-list">
+        <li><strong>🍔 Làm Burger Thường:</strong> Bấm <em>+ Vỏ Bánh</em> → Bấm <em>+ Nướng Thịt</em> → Khi thịt chín vàng (✅), bấm vào miếng thịt để kẹp vào bánh!</li>
+        <li><strong>🧀 Làm Burger Phô Mai:</strong> Sau khi có Burger Thường trên đĩa, bấm <em>+ Phô Mai</em> để thêm phô mai béo ngậy.</li>
+        <li><strong>🍟 Khoai Tây & 🧋 Đồ Uống / 🍩 Donut:</strong> Bấm nút chế biến, đợi thanh tiến độ đầy rồi bấm vào món đã xong.</li>
+        <li><strong>✨ Giao món cực nhanh:</strong> Chỉ cần <strong>bấm vào món đã hoàn thành</strong>, món sẽ tự bay tới vị khách đang cần gấp nhất! Hoặc bấm trực tiếp vào khách để giao mọi món khớp đang sẵn sàng.</li>
+        <li><strong>🔥 Cẩn thận thịt cháy:</strong> Thịt nướng chín nếu để quá lâu sẽ bị cháy khét — bấm vào thịt cháy để vứt đi.</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btn-close-help">Đã hiểu, tiếp tục nấu! 🍳</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hà Thị Quyên — AI Game Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #fff6ec 0%, #ffe6ec 100%);
+      color: #54322a;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 860px;
+      width: 100%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff0cc;
+      border: 2px solid #f2c65e;
+      color: #8c5200;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #c43043;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: #876056;
+      font-weight: 700;
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #f5d2c8;
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 12px 26px rgba(133, 46, 56, 0.1);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #e5485b;
+    }
+    .icon { font-size: 2.6rem; }
+    .card h2 { font-size: 1.3rem; font-weight: 900; color: #54322a; }
+    .card p { font-size: 0.92rem; color: #7a574d; line-height: 1.5; font-weight: 700; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #fff2eb;
+      border: 1.5px solid #f2cfc4;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .play-btn {
+      margin-top: auto;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #f25c6e, #dd394d);
+      color: #fff;
+      font-weight: 900;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #a82032;
+    }
+    .play-btn.pastel {
+      background: linear-gradient(135deg, #ff9ebb, #ff7ea6);
+      box-shadow: 0 4px 0 #d95d84;
+    }
+    footer {
+      margin-top: 26px;
+      font-size: 0.85rem;
+      color: #876056;
+      font-weight: 700;
+    }
+    footer a { color: #c43043; font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">🎮 AI-Assisted HTML5 Game Portfolio</span>
+    <h1>Hà Thị Quyên — Dự Án Game Web</h1>
+    <p class="sub">Tuyển tập các tựa game HTML5/Canvas/JS được thiết kế và phát triển với sự hỗ trợ của AI — mở trực tiếp trên trình duyệt để chơi ngay.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="icon">🧧🏮🎆</div>
+        <h2>Du Xuân Săn Lì Xì 2D</h2>
+        <p>Game phiêu lưu bản đồ Xóm Tết 2D: điều khiển nhân vật mặc Áo Dài dạo phố, chúc Tết & né câu hỏi khó đỡ họ hàng, đi Chùa xin xăm, chạy xe đạp/xe máy, tủ đồ mặc thử phụ kiện, bắn pháo hoa và lắc Bầu Cua.</p>
+        <div class="tags">
+          <span class="tag">2D Canvas Map</span>
+          <span class="tag">Core Loop</span>
+          <span class="tag">Wardrobe & Vehicles</span>
+          <span class="tag">Mini-games</span>
+        </div>
+        <a class="play-btn" href="./du-xuan-san-li-xi/index.html">Chơi ngay 🧧</a>
+      </article>
+
+      <article class="card">
+        <div class="icon">🐱🍔🧋</div>
+        <h2>Mèo Béo Bistro</h2>
+        <p>Game quản lý quán ăn nhanh phong cách Cute Pastel: nướng thịt, chiên khoai, pha trà sữa/nước dâu, phục vụ khách hàng theo combo & tip, nâng cấp 6 hạng mục thiết bị qua từng ngày.</p>
+        <div class="tags">
+          <span class="tag">Time Management</span>
+          <span class="tag">Shop Upgrades</span>
+          <span class="tag">Cute Pastel UI</span>
+          <span class="tag">Web Audio</span>
+        </div>
+        <a class="play-btn pastel" href="./meo-beo-bistro/index.html">Chơi ngay 🍔</a>
+      </article>
+    </div>
+
+    <footer>
+      Phát triển bởi <strong>Hà Thị Quyên</strong> • <a href="https://github.com/Haquyen22" target="_blank">github.com/Haquyen22</a>
+    </footer>
+  </main>
+</body>
+</html>

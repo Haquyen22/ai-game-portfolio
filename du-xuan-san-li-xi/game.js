@@ -940,11 +940,11 @@
       state.money += payout;
       if (payout > 0) {
         sfx.jackpot();
-        dom.bcResultMsg.textContent = `🎉 Mở bát: ${results.map(r => r.emoji + ' ' + r.name).join(' • ')} — Nhận về ${fmtVND(payout)}!`;
+        dom.bcResultMsg.textContent = `🎉 Mở bát: ${results.map(r => r.emoji + ' ' + r.name).join(' • ')} - Nhận về ${fmtVND(payout)}!`;
         floatText(`+${fmtVND(payout)} 🎲`, '#d97706');
       } else {
         sfx.awkward();
-        dom.bcResultMsg.textContent = `😅 Mở bát: ${results.map(r => r.emoji + ' ' + r.name).join(' • ')} — Chưa trúng ván này!`;
+        dom.bcResultMsg.textContent = `😅 Mở bát: ${results.map(r => r.emoji + ' ' + r.name).join(' • ')} - Chưa trúng ván này!`;
       }
       state.bcRolling = false;
       updateHUD();
@@ -955,7 +955,7 @@
   // --- Share ---
   let wishIdx = 0;
   function buildShareText() {
-    return `${RANDOM_WISHES[wishIdx % RANDOM_WISHES.length]}\n\n— Gửi từ ${state.playerName} 🧧 (Thành tích Du Xuân Săn Lì Xì: ${fmtVND(state.money)} • ${getRank()})`;
+    return `${RANDOM_WISHES[wishIdx % RANDOM_WISHES.length]}\n\n- Gửi từ ${state.playerName} 🧧 (Thành tích Du Xuân Săn Lì Xì: ${fmtVND(state.money)} • ${getRank()})`;
   }
   function copyText(text, btnEl) {
     if (navigator.clipboard && navigator.clipboard.writeText) {

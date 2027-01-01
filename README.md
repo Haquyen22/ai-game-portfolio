@@ -1,4 +1,4 @@
-# 🎮 AI Game Portfolio — Hà Thị Quyên
+# 🎮 AI Game Portfolio - Hà Thị Quyên
 
 Tuyển tập các tựa game web HTML5 / CSS3 / JavaScript thuần được thiết kế về mặt sản phẩm (Core Loop, Game Economy, UX/UI) và xây dựng với sự hỗ trợ của AI.
 
